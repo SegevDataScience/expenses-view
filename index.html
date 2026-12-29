@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>ההוצאות שלי</title>
+<link rel="stylesheet" href="style.css">
+<script>try { if (localStorage.theme === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+</head>
+<body>
+<div class="login" id="login" hidden><form id="lf"><h1>ההוצאות שלי</h1><label for="pw">סיסמה</label>
+  <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" aria-describedby="err"><p id="err" role="alert"></p><button id="enter">כניסה</button></form></div>
+<div id="app" hidden>
+<div class="hero"><div class="w">
+  <div class="bar"><h1>ההוצאות שלי<small id="range"></small></h1><button class="ghost" id="theme" aria-label="מצב בהיר או כהה"></button></div>
+  <div class="balance"><div><p id="balLbl"></p><strong class="n" id="bal"></strong><p id="delta"></p></div>
+    <select id="per" aria-label="תקופה"></select></div>
+</div></div>
+<div class="w">
+  <div class="accts" id="accts"></div>
+  <nav aria-label="ראשי"><a href="#home">סקירה</a><a href="#tx">תנועות</a><a href="#bills">חשבונות</a><a href="#tips">תובנות</a></nav>
+  <main>
+    <div data-tab="home">
+      <section class="card"><h2>הוצאות לפי חודש</h2><p class="note">לחיצה על חודש מציגה אותו בכל העמוד. עמודה בהירה היא חודש חלקי.</p><div class="leg" id="leg"></div><div id="chart"></div></section>
+      <div class="two">
+        <section class="card"><div class="head"><h2>על מה הולך האשראי</h2><span class="n note" style="margin:0" id="segSum"></span></div><div id="segs"></div></section>
+        <section class="card"><div class="head"><h2>תנועות אחרונות</h2><a class="link" href="#tx">לכל התנועות</a></div><div id="last"></div></section>
+      </div>
+    </div>
+    <div data-tab="tx" hidden><section class="card"><input class="find" id="find" type="search" placeholder="חיפוש בית עסק או קטגוריה" aria-label="חיפוש"><p class="note" id="found"></p><div id="txs"></div></section></div>
+    <div data-tab="bills" hidden>
+      <section class="card"><h2>חשבונות לפי חודש</h2><p class="note">תשלום שמכסה כמה חודשים מחולק ביניהם.</p><div class="scroll"><table id="mt"></table></div></section>
+      <section class="card"><div class="head"><h2>תשלומים שבוצעו</h2></div><div id="pay"></div></section>
+      <section class="card"><h2>קובצי האשראי</h2><p class="note">הרכישה הגדולה בכל חיוב, והאם העסקאות מסתכמות לסכום שבקובץ.</p><div class="scroll"><table id="files"></table></div></section>
+    </div>
+    <div data-tab="tips" hidden><div class="two">
+      <section class="card"><h2>איפה אפשר לחסוך</h2><p class="note">הערכות לשנה. ההנחה כתובה בכל סעיף.</p><div id="recs"></div></section>
+      <section class="card"><div class="head"><h2>פערים לבדיקה</h2></div><div id="gaps"></div></section>
+    </div></div>
+  </main>
+  <footer id="foot"></footer>
+</div>
+<button class="fab" id="open"></button>
+<div class="chat" id="chat" role="dialog" aria-label="שאלות על ההוצאות" hidden>
+  <header><h2>שאלות על ההוצאות</h2><button class="ghost" id="close" aria-label="סגירה"></button></header>
+  <div id="log" aria-live="polite"></div>
+  <form id="f"><input id="q" autocomplete="off" aria-label="שאלה" placeholder="למשל: מה הכי יקר?"><button>שליחה</button></form>
+</div>
+<div id="tip"></div>
+</div>
+<script src="data.js"></script><script src="chat.js"></script><script src="app.js"></script>
+</body>
+</html>
